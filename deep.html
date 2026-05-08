@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deepak Nautiyal | Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar */
+
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #38bdf8;
+      border-radius: 20px;
+    }
+
+    /* Navbar */
+
+    nav {
+      width: 100%;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 999;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(10px);
+    }
+
+    nav h1 {
+      color: #38bdf8;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #38bdf8;
+    }
+
+    /* Hero */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 120px 8%;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1;
+      animation: slideLeft 1s ease;
+    }
+
+    .hero-text h3 {
+      font-size: 30px;
+      color: #38bdf8;
+    }
+
+    .hero-text h1 {
+      font-size: 70px;
+      margin: 10px 0;
+    }
+
+    .hero-text h2 {
+      font-size: 35px;
+      margin-bottom: 20px;
+      color: #cbd5e1;
+    }
+
+    .hero-text p {
+      line-height: 1.8;
+      color: #d1d5db;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      padding: 14px 35px;
+      background: #38bdf8;
+      color: #000;
+      border: none;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 25px #38bdf8;
+    }
+
+    .hero-img {
+      flex: 1;
+      text-align: center;
+      animation: float 4s infinite ease-in-out;
+    }
+
+    .hero-img img {
+      width: 350px;
+      border-radius: 50%;
+      border: 8px solid #38bdf8;
+      box-shadow: 0 0 50px #38bdf8;
+    }
+
+    /* Sections */
+
+    section {
+      padding: 100px 8%;
+    }
+
+    .title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .title h1 {
+      font-size: 50px;
+      color: #38bdf8;
+    }
+
+    /* About */
+
+    .about {
+      display: flex;
+      gap: 50px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .about img {
+      width: 350px;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.5);
+    }
+
+    .about-text {
+      flex: 1;
+    }
+
+    .about-text h2 {
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      line-height: 1.9;
+      color: #d1d5db;
+    }
+
+    /* Skills */
+
+    .skills-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .skill-box {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 20px;
+      transition: 0.4s;
+      border: 2px solid transparent;
+    }
+
+    .skill-box:hover {
+      transform: translateY(-10px);
+      border-color: #38bdf8;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.5);
+    }
+
+    .skill-box h3 {
+      margin-bottom: 15px;
+      color: #38bdf8;
+      font-size: 28px;
+    }
+
+    /* Projects */
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .project-card {
+      background: #1e293b;
+      padding: 25px;
+      border-radius: 20px;
+      transition: 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 5px;
+      background: #38bdf8;
+      left: 0;
+      top: 0;
+    }
+
+    .project-card:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.5);
+    }
+
+    .project-card h2 {
+      margin-bottom: 15px;
+      color: #38bdf8;
+    }
+
+    .project-card p {
+      color: #d1d5db;
+      line-height: 1.7;
+    }
+
+    /* Timeline */
+
+    .timeline {
+      position: relative;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 6px;
+      background: #38bdf8;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -3px;
+    }
+
+    .container {
+      padding: 20px 40px;
+      position: relative;
+      width: 50%;
+    }
+
+    .container.left {
+      left: 0;
+    }
+
+    .container.right {
+      left: 50%;
+    }
+
+    .content {
+      padding: 25px;
+      background: #1e293b;
+      border-radius: 20px;
+    }
+
+    /* Contact */
+
+    .contact-form {
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 18px;
+      margin-bottom: 20px;
+      border: none;
+      border-radius: 12px;
+      background: #1e293b;
+      color: white;
+      font-size: 16px;
+    }
+
+    .contact-form button {
+      width: 100%;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #020617;
+      margin-top: 50px;
+      color: #94a3b8;
+    }
+
+    /* Animations */
+
+    @keyframes slideLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-100px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    /* Responsive */
+
+    @media(max-width:900px) {
+
+      .hero-text h1 {
+        font-size: 45px;
+      }
+
+      .hero-text h2 {
+        font-size: 25px;
+      }
+
+      .timeline::after {
+        left: 20px;
+      }
+
+      .container {
+        width: 100%;
+        padding-left: 60px;
+        padding-right: 20px;
+      }
+
+      .container.right {
+        left: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+
+  <nav>
+    <h1>Deepak.</h1>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+
+  <section class="hero" id="home">
+
+    <div class="hero-text">
+      <h3>Hello, I'm</h3>
+      <h1>Deepak Nautiyal</h1>
+      <h2>Web Developer & App Designer</h2>
+
+      <p>
+        I am a passionate Web Developer currently living in Japan.
+        I specialize in HTML, CSS, JavaScript and PHP development.
+        I love creating modern, responsive and animated websites.
+        My goal is to build creative digital experiences and grow my career in IT.
+      </p>
+
+      <a href="#contact" class="btn">Hire Me</a>
+    </div>
+
+    <div class="hero-img">
+      <img src="https://i.imgur.com/2DhmtJ4.png" alt="">
+    </div>
+
+  </section>
+
+  <!-- About -->
+
+  <section id="about">
+
+    <div class="title">
+      <h1>About Me</h1>
+    </div>
+
+    <div class="about">
+
+      <img src="https://i.imgur.com/2DhmtJ4.png">
+
+      <div class="about-text">
+        <h2>Creative Developer</h2>
+
+        <p>
+          My name is Deepak Nautiyal and I am learning advanced web development.
+          I enjoy creating beautiful portfolio websites, business websites and animated user interfaces.
+          I am also interested in app development and modern frontend technologies.
+          Currently I am improving my coding skills daily and working toward becoming a professional IT developer in
+          Japan.
+          <br><br>
+          I can create responsive websites using HTML, CSS, JavaScript and PHP.I also know how to make clean UI designs,
+          landing pages, portfolios and interactive websites.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Skills -->
+
+  <section id="skills">
+
+    <div class="title">
+      <h1>My Skills</h1>
+    </div>
+
+    <div class="skills-container">
+
+      <div class="skill-box">
+        <h3>HTML5</h3>
+        <p>
+          Professional responsive website structure creation using semantic HTML.
+        </p>
+      </div>
+
+      <div class="skill-box">
+        <h3>CSS3</h3>
+        <p>
+          Modern UI design, animations, flexbox, grid and responsive layouts.
+        </p>
+      </div>
+
+      <div class="skill-box">
+        <h3>JavaScript</h3>
+        <p>
+          Interactive websites, sliders, animations and dynamic functionality.
+        </p>
+      </div>
+
+      <div class="skill-box">
+        <h3>PHP</h3>
+        <p>
+          Backend development, forms, login systems and database connectivity.
+        </p>
+      </div>
+
+      <div class="skill-box">
+        <h3>Responsive Design</h3>
+        <p>
+          Mobile-friendly and tablet-friendly website optimization.
+        </p>
+      </div>
+
+      <div class="skill-box">
+        <h3>UI/UX Design</h3>
+        <p>
+          Designing modern user experiences with clean layouts.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Projects -->
+
+  <section id="projects">
+
+    <div class="title">
+      <h1>Projects</h1>
+    </div>
+
+    <div class="projects">
+
+      <div class="project-card">
+        <h2>Portfolio Website</h2>
+
+        <p>
+          A modern animated personal portfolio website with responsive design and smooth scrolling effects.
+        </p>
+      </div>
+
+      <div class="project-card">
+        <h2>Business Landing Page</h2>
+
+        <p>
+          Professional business website with hero section, services and contact form.
+        </p>
+      </div>
+
+      <div class="project-card">
+        <h2>Japan Blog Website</h2>
+
+        <p>
+          Hindi blog website related to Japan lifestyle, anime locations and city vlogs.
+        </p>
+      </div>
+
+      <div class="project-card">
+        <h2>E-Commerce UI</h2>
+
+        <p>
+          Stylish shopping website interface with product cards and animations.
+        </p>
+      </div>
+
+      <div class="project-card">
+        <h2>Login System</h2>
+
+        <p>
+          PHP based secure login and registration system with database connection.
+        </p>
+      </div>
+
+      <div class="project-card">
+        <h2>Animated Web UI</h2>
+
+        <p>
+          Fully animated frontend interface using JavaScript and CSS transitions.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Experience -->
+
+  <section id="experience">
+
+    <div class="title">
+      <h1>Journey</h1>
+    </div>
+
+    <div class="timeline">
+
+      <div class="container left">
+        <div class="content">
+          <h2>Started Coding</h2>
+          <p>
+            Began learning HTML and CSS and built basic websites.
+          </p>
+        </div>
+      </div>
+
+      <div class="container right">
+        <div class="content">
+          <h2>JavaScript Learning</h2>
+          <p>
+            Started creating animations and interactive web applications.
+          </p>
+        </div>
+      </div>
+
+      <div class="container left">
+        <div class="content">
+          <h2>PHP Development</h2>
+          <p>
+            Learned backend development and database integration.
+          </p>
+        </div>
+      </div>
+
+      <div class="container right">
+        <div class="content">
+          <h2>Future Goal</h2>
+          <p>
+            Become a successful full stack developer and IT professional in Japan.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Contact -->
+
+  <section id="contact">
+
+    <div class="title">
+      <h1>Contact Me</h1>
+    </div>
+
+    <div class="contact-form">
+
+      <form>
+
+        <input type="text" placeholder="Your Name">
+
+        <input type="email" placeholder="Your Email">
+
+        <textarea rows="7" placeholder="Your Message"></textarea><button class="btn">Send Message</button>
+
+      </form>
+
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+
+  <footer>
+    © 2026 Deepak Nautiyal | All Rights Reserved
+  </footer>
+
+  <!-- JS -->
+
+  <script>
+
+    // Navbar shadow
+
+    window.addEventListener("scroll", function () {
+
+      const nav = document.querySelector("nav");
+
+      nav.classList.toggle("sticky", window.scrollY > 50);
+
+    });
+
+    // Typing Effect
+
+    const text = [
+      "Web Developer",
+      "Frontend Designer",
+      "JavaScript Developer",
+      "PHP Developer"
+    ];
+
+    let count = 0;
+    let index = 0;
+    let currentText = "";
+    let letter = "";
+
+    (function type() {
+
+      if (count === text.length) {
+        count = 0;
+      }
+
+      currentText = text[count];
+      letter = currentText.slice(0, ++index);
+
+      document.querySelector(".hero-text h2").textContent = letter;
+
+      if (letter.length === currentText.length) {
+
+        count++;
+        index = 0;
+
+        setTimeout(type, 1000);
+
+      } else {
+
+        setTimeout(type, 120);
+
+      }
+
+    })();
+
+  </script>
+
+</body>
+
+</html>
